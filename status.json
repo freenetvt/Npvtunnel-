@@ -1,7 +1,7 @@
 {
-  "status": "در انتظار آپدیت بکاپ",
-  "lastUpdate": "2026-11-28 17:11",
-  "isActive": false,
-  "npvsReady": false,
+  "status": "بکاپ جدید فعال است",
+  "lastUpdate": "2026-11-28 17:12",
+  "isActive": true,
+  "npvsReady": true,
   "npvtReady": false
 }
