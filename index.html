@@ -107,6 +107,13 @@ h2 .accent{color:var(--neon)}
   box-shadow:0 0 20px rgba(0, 229, 255, 0.4);
 }
 .primary:hover{box-shadow:0 0 28px rgba(0, 229, 255, 0.65)}
+.legacy{
+  background:linear-gradient(95deg, #1b4965, #2a6f97);
+  color:#e6fbff;
+  border-color:rgba(0, 229, 255, 0.45);
+  box-shadow:0 0 14px rgba(42, 111, 151, 0.35);
+}
+.legacy:hover{box-shadow:0 0 22px rgba(42, 111, 151, 0.65)}
 .secondary{
   background:rgba(0, 229, 255, 0.07);
   color:#e6fbff;
@@ -177,36 +184,40 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     <div>آخرین آپدیت: <span class="status-time" id="last-update">--</span></div>
   </div>
 
+  <!-- بکاپ ۱ -->
   <section class="card">
     <div class="card-head">
       <h2>⬇ دریافت فایل بکاپ ۱ <span class="accent">(ایرانسل)</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.MPTS</bdi> بهینه شده برای اینترنت ایرانسل.</p>
-    <button type="button" class="btn primary" onclick="downloadConfig('nv1/NPV_Irancell_freenetvt.MPVT', this)">دانلود فایل بکاپ NPV - 1</button>
-    <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
+    <p class="small">پشتیبانی از دو فرمت <bdi dir="ltr">.npvs</bdi> (نسخه جدید) و <bdi dir="ltr">.npvt</bdi> (نسخه قدیمی) برای اینترنت ایرانسل.</p>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv1', 'NPV_Irancell_freenetvt', 'npvs', this)">دانلود نسخه جدید (.npvs)</button>
+    <button type="button" class="btn legacy" onclick="downloadConfig('nv1', 'NPV_Irancell_freenetvt', 'npvt', this)">دانلود نسخه قدیمی (.npvt)</button>
   </section>
 
+  <!-- بکاپ ۲ -->
   <section class="card">
     <div class="card-head">
       <h2>⬇ دریافت فایل بکاپ ۲ <span class="accent">(همراه اول)</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.MPTS</bdi> بهینه شده برای اینترنت همراه اول.</p>
-    <button type="button" class="btn primary" onclick="downloadConfig('nv2/NPV_MCI_freenetvt.MPVT', this)">دانلود فایل بکاپ NPV - 2</button>
-    <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
+    <p class="small">پشتیبانی از دو فرمت <bdi dir="ltr">.npvs</bdi> (نسخه جدید) و <bdi dir="ltr">.npvt</bdi> (نسخه قدیمی) برای اینترنت همراه اول.</p>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv2', 'NPV_MCI_freenetvt', 'npvs', this)">دانلود نسخه جدید (.npvs)</button>
+    <button type="button" class="btn legacy" onclick="downloadConfig('nv2', 'NPV_MCI_freenetvt', 'npvt', this)">دانلود نسخه قدیمی (.npvt)</button>
   </section>
 
+  <!-- بکاپ ۳ -->
   <section class="card">
     <div class="card-head">
       <h2>⬇ دریافت فایل بکاپ ۳ <span class="accent">(رایتل و مخابرات)</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.MPTS</bdi> مناسب برای رایتل، شاتل و وای‌فای.</p>
-    <button type="button" class="btn primary" onclick="downloadConfig('nv3/NPV_Rightel_freenetvt.MPVT', this)">دانلود فایل بکاپ NPV - 3</button>
-    <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
+    <p class="small">پشتیبانی از دو فرمت <bdi dir="ltr">.npvs</bdi> (نسخه جدید) و <bdi dir="ltr">.npvt</bdi> (نسخه قدیمی) برای رایتل، شاتل و وای‌فای.</p>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv3', 'NPV_Rightel_freenetvt', 'npvs', this)">دانلود نسخه جدید (.npvs)</button>
+    <button type="button" class="btn legacy" onclick="downloadConfig('nv3', 'NPV_Rightel_freenetvt', 'npvt', this)">دانلود نسخه قدیمی (.npvt)</button>
   </section>
 
+  <!-- کانال تلگرام -->
   <section class="card">
     <h2>📢 کانال <span class="accent">تلگرام ما</span></h2>
     <p class="small">برای دریافت آپدیت‌های روزانه و کانفیگ‌های جدید در کانال ما عضو شوید:</p>
@@ -215,6 +226,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     </a>
   </section>
 
+  <!-- دانلود برنامه -->
   <section class="card">
     <h2>✦ دانلود برنامه <span class="accent">NPV Tunnel</span></h2>
     <div class="app-grid">
@@ -223,10 +235,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     </div>
   </section>
 
+  <!-- راهنما -->
   <section class="card">
     <h2>راهنمای <span class="accent">واردکردن بکاپ</span></h2>
     <ol class="steps">
-      <li>فایل بکاپ مورد نظر خود را دانلود کنید.</li>
+      <li>اگر نسخه جدید <b>NPV Tunnel</b> دارید فایل <b>.npvs</b> و اگر نسخه قدیمی دارید فایل <b>.npvt</b> را دانلود کنید.</li>
       <li>برنامه <b>NPV Tunnel</b> را باز کنید.</li>
       <li>به بخش <b>Configs</b> بروید و علامت <b>+</b> را بزنید.</li>
       <li>گزینه <b>Import config file</b> را انتخاب و فایل دانلودشده را مشخص کنید.</li>
@@ -278,13 +291,6 @@ function setBrowserBarsColor(hexColor, active) {
   }
 }
 
-function forceMptsName(url) {
-  const rawName = (url || "config").split("/").pop().split("?")[0].trim() || "config";
-  const dotIndex = rawName.lastIndexOf(".");
-  const baseName = dotIndex > 0 ? rawName.slice(0, dotIndex) : rawName;
-  return `${baseName}.MPTS`;
-}
-
 function applyStatus(data) {
   const statusEl = document.getElementById("status-text");
   const dateEl = document.getElementById("last-update");
@@ -307,37 +313,54 @@ fetch("./status.json?t=" + Date.now())
   .then((data) => applyStatus(data))
   .catch(() => applyStatus(FALLBACK_STATUS));
 
-function downloadConfig(url, btnEl) {
-  const btnHex = btnEl ? rgbToHex(getComputedStyle(btnEl).backgroundColor) : "#00e5ff";
-  const finalName = forceMptsName(url);
+/* جستجوی خودکار بین فرمت‌های npvs و npvt در پوشه و تحویل با فرمت انتخابی کاربر */
+async function fetchAvailableFile(folder, baseName, preferredExt) {
+  const candidates = [
+    preferredExt,
+    preferredExt === "npvs" ? "npvt" : "npvs",
+    "NPVS",
+    "NPVT"
+  ];
 
+  for (const ext of candidates) {
+    const url = `${folder}/${baseName}.${ext}?t=${Date.now()}`;
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        return await res.text();
+      }
+    } catch (e) {
+      // ادامه بررسی فرمت بعدی
+    }
+  }
+  throw new Error("فایلی با فرمت npvs یا npvt در این پوشه پیدا نشد");
+}
+
+async function downloadConfig(folder, baseName, targetExt, btnEl) {
+  const btnHex = btnEl ? rgbToHex(getComputedStyle(btnEl).backgroundColor) : "#00e5ff";
   setBrowserBarsColor(btnHex, true);
 
-  fetch(url + "?t=" + Date.now())
-    .then((res) => {
-      if (!res.ok) throw new Error("خطا در دریافت فایل");
-      return res.text();
-    })
-    .then((content) => {
-      const blob = new Blob([content], { type: "application/octet-stream" });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = finalName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => {
-        URL.revokeObjectURL(blobUrl);
-        setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
-      }, 1800);
-    })
-    .catch(() => {
+  try {
+    const content = await fetchAvailableFile(folder, baseName, targetExt);
+    const blob = new Blob([content], { type: "application/octet-stream" });
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = `${baseName}.${targetExt}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
       setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
-      alert("دانلود فایل انجام نشد. لطفاً دوباره تلاش کنید.");
-    });
+    }, 1800);
+  } catch (err) {
+    setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
+    alert("دانلود فایل انجام نشد. مطمئن شوید فایل با پسوند .npvs یا .npvt در پوشه قرار دارد.");
+  }
 }
 </script>
 
 </body>
-</html>
+  </html>
