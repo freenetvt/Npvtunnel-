@@ -1,0 +1,79 @@
+name: Update status.json on Config Change
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "nv1/**"
+      - "nv2/**"
+      - "nv3/**"
+
+permissions:
+  contents: write
+
+jobs:
+  update-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Update status.json
+        run: |
+          python3 - << 'EOF'
+          import json
+          import subprocess
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          now_ir = datetime.now(ZoneInfo("Asia/Tehran")).strftime("%Y-%m-%d %H:%M")
+
+          changed_files = subprocess.check_output(
+              ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+              text=True
+          ).splitlines()
+
+          folders = []
+          for path in changed_files:
+              top = path.split("/")[0]
+              if top in ("nv1", "nv2", "nv3") and top not in folders:
+                  folders.append(top)
+
+          labels = {
+              "nv1": "بکاپ ۱ (ایرانسل)",
+              "nv2": "بکاپ ۲ (همراه اول)",
+              "nv3": "بکاپ ۳ (رایتل و مخابرات)"
+          }
+
+          if len(folders) == 1:
+              f = folders[0]
+              status_msg = f"آپدیت جدید {labels[f]} منتشر شد"
+          elif len(folders) > 1:
+              names = "، ".join(labels[x] for x in folders)
+              status_msg = f"بکاپ‌های جدید ({names}) آپدیت شدند"
+          else:
+              status_msg = "بکاپ‌های NPV Tunnel به‌روزرسانی شدند"
+
+          data = {
+              "status": status_msg,
+              "lastUpdate": now_ir,
+              "isActive": True
+          }
+
+          with open("status.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          EOF
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update status message and timestamp"
+            git push
+          fi
