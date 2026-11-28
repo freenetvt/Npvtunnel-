@@ -1,4 +1,4 @@
-name: Sync Backup index.json Files
+name: Update status.json on Backup Changes
 
 on:
   push:
@@ -7,61 +7,51 @@ on:
     paths:
       - "npvs/**"
       - "npvt/**"
+      - "!status.json"
 
 permissions:
   contents: write
 
 jobs:
-  sync-index:
+  update-status:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate index.json for each backup folder
+      - name: Update status.json
         run: |
           python3 - << 'EOF'
           import json
+          from datetime import datetime, timezone, timedelta
           from pathlib import Path
 
-          folders = [
-              Path("npvs/Backup_1"),
-              Path("npvs/Backup_2"),
-              Path("npvs/Backup_3"),
-              Path("npvt/Backup_1"),
-              Path("npvt/Backup_2"),
-              Path("npvt/Backup_3"),
-          ]
+          tehran_tz = timezone(timedelta(hours=3, minutes=30))
+          now_str = datetime.now(tehran_tz).strftime("%Y-%m-%d %H:%M")
 
-          for folder in folders:
-              if not folder.exists() or not folder.is_dir():
-                  continue
+          has_npvs = any(p.is_file() and p.name != "index.json" for p in Path("npvs").rglob("*")) if Path("npvs").exists() else False
+          has_npvt = any(p.is_file() and p.name != "index.json" for p in Path("npvt").rglob("*")) if Path("npvt").exists() else False
 
-              files = sorted(
-                  [
-                      p.name
-                      for p in folder.iterdir()
-                      if p.is_file() and p.name != "index.json"
-                  ]
-              )
+          payload = {
+              "status": "بکاپ جدید فعال است" if (has_npvs or has_npvt) else "در انتظار آپدیت بکاپ",
+              "lastUpdate": now_str,
+              "isActive": bool(has_npvs or has_npvt),
+              "npvsReady": has_npvs,
+              "npvtReady": has_npvt
+          }
 
-              payload = {
-                  "file": files[0] if files else "",
-                  "files": files
-              }
-
-              index_path = folder / "index.json"
-              with open(index_path, "w", encoding="utf-8") as f:
-                  json.dump(payload, f, ensure_ascii=False, indent=2)
-                  f.write("\n")
+          Path("status.json").write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
           EOF
 
-      - name: Commit and push updated index.json files
+      - name: Commit and push status.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add npvs npvt
+          git add status.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: sync backup index.json files"
+            git commit -m "chore: update status.json for npvs/npvt backups"
             git push
           fi
