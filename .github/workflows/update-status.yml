@@ -1,13 +1,13 @@
-name: Update status.json on Config Change
+name: Update status.json on Backup Changes
 
 on:
   push:
     branches:
       - main
     paths:
-      - "nv1/**"
-      - "nv2/**"
-      - "nv3/**"
+      - "npvs/**"
+      - "npvt/**"
+      - "!status.json"
 
 permissions:
   contents: write
@@ -18,62 +18,40 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
 
       - name: Update status.json
         run: |
           python3 - << 'EOF'
           import json
-          import subprocess
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
 
-          now_ir = datetime.now(ZoneInfo("Asia/Tehran")).strftime("%Y-%m-%d %H:%M")
+          tehran_tz = timezone(timedelta(hours=3, minutes=30))
+          now_str = datetime.now(tehran_tz).strftime("%Y-%m-%d %H:%M")
 
-          changed_files = subprocess.check_output(
-              ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
-              text=True
-          ).splitlines()
+          has_npvs = any(p.is_file() and p.name != "index.json" for p in Path("npvs").rglob("*")) if Path("npvs").exists() else False
+          has_npvt = any(p.is_file() and p.name != "index.json" for p in Path("npvt").rglob("*")) if Path("npvt").exists() else False
 
-          folders = []
-          for path in changed_files:
-              top = path.split("/")[0]
-              if top in ("nv1", "nv2", "nv3") and top not in folders:
-                  folders.append(top)
-
-          labels = {
-              "nv1": "بکاپ ۱ (ایرانسل)",
-              "nv2": "بکاپ ۲ (همراه اول)",
-              "nv3": "بکاپ ۳ (رایتل و مخابرات)"
+          payload = {
+              "status": "بکاپ جدید فعال است" if (has_npvs or has_npvt) else "در انتظار آپدیت بکاپ",
+              "lastUpdate": now_str,
+              "isActive": bool(has_npvs or has_npvt),
+              "npvsReady": has_npvs,
+              "npvtReady": has_npvt
           }
 
-          if len(folders) == 1:
-              f = folders[0]
-              status_msg = f"آپدیت جدید {labels[f]} منتشر شد"
-          elif len(folders) > 1:
-              names = "، ".join(labels[x] for x in folders)
-              status_msg = f"بکاپ‌های جدید ({names}) آپدیت شدند"
-          else:
-              status_msg = "بکاپ‌های NPV Tunnel به‌روزرسانی شدند"
-
-          data = {
-              "status": status_msg,
-              "lastUpdate": now_ir,
-              "isActive": True
-          }
-
-          with open("status.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
-              f.write("\n")
+          Path("status.json").write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
           EOF
 
-      - name: Commit and push changes
+      - name: Commit and push status.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add status.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update status message and timestamp"
+            git commit -m "chore: update status.json for npvs/npvt backups"
             git push
           fi
