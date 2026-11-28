@@ -189,34 +189,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
   <!-- بکاپ ۱ -->
   <section class="card">
     <div class="card-head">
-      <h2>⬇ دریافت فایل بکاپ ۱ <span class="accent">(ایرانسل)</span></h2>
+      <h2>⬇ بکاپ <span class="accent">یک</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">پشتیبانی از دو فرمت <bdi dir="ltr">.npvs</bdi> (نسخه جدید) و <bdi dir="ltr">.npvt</bdi> (نسخه قدیمی) برای اینترنت ایرانسل.</p>
-    <button type="button" class="btn npvs-btn" onclick="downloadConfig('nv1', 'NPV_Irancell_freenetvt', 'npvs', this)">دانلود نسخه جدید (.npvs)</button>
-    <button type="button" class="btn legacy" onclick="downloadConfig('nv1', 'NPV_Irancell_freenetvt', 'npvt', this)">دانلود نسخه قدیمی (.npvt)</button>
+    <p class="small">فایل‌های داخل پوشه‌های <bdi dir="ltr">npvs/Backup_1/</bdi> و <bdi dir="ltr">npvt/Backup_1/</bdi>.</p>
+    <button type="button" class="btn npvs-btn" onclick="downloadFolderFile('npvs/Backup_1', 'Backup_1.npvs', this)">دانلود بکاپ ۱ (.npvs)</button>
+    <button type="button" class="btn legacy" onclick="downloadFolderFile('npvt/Backup_1', 'Backup_1.npvt', this)">دانلود بکاپ ۱ (.npvt)</button>
   </section>
 
   <!-- بکاپ ۲ -->
   <section class="card">
     <div class="card-head">
-      <h2>⬇ دریافت فایل بکاپ ۲ <span class="accent">(همراه اول)</span></h2>
+      <h2>⬇ بکاپ <span class="accent">دو</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">پشتیبانی از دو فرمت <bdi dir="ltr">.npvs</bdi> (نسخه جدید) و <bdi dir="ltr">.npvt</bdi> (نسخه قدیمی) برای اینترنت همراه اول.</p>
-    <button type="button" class="btn npvs-btn" onclick="downloadConfig('nv2', 'NPV_MCI_freenetvt', 'npvs', this)">دانلود نسخه جدید (.npvs)</button>
-    <button type="button" class="btn legacy" onclick="downloadConfig('nv2', 'NPV_MCI_freenetvt', 'npvt', this)">دانلود نسخه قدیمی (.npvt)</button>
+    <p class="small">فایل‌های داخل پوشه‌های <bdi dir="ltr">npvs/Backup_2/</bdi> و <bdi dir="ltr">npvt/Backup_2/</bdi>.</p>
+    <button type="button" class="btn npvs-btn" onclick="downloadFolderFile('npvs/Backup_2', 'Backup_2.npvs', this)">دانلود بکاپ ۲ (.npvs)</button>
+    <button type="button" class="btn legacy" onclick="downloadFolderFile('npvt/Backup_2', 'Backup_2.npvt', this)">دانلود بکاپ ۲ (.npvt)</button>
   </section>
 
   <!-- بکاپ ۳ -->
   <section class="card">
     <div class="card-head">
-      <h2>⬇ دریافت فایل بکاپ ۳ <span class="accent">(رایتل و مخابرات)</span></h2>
+      <h2>⬇ بکاپ <span class="accent">سه</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">پشتیبانی از دو فرمت <bdi dir="ltr">.npvs</bdi> (نسخه جدید) و <bdi dir="ltr">.npvt</bdi> (نسخه قدیمی) برای رایتل، شاتل و وای‌فای.</p>
-    <button type="button" class="btn npvs-btn" onclick="downloadConfig('nv3', 'NPV_Rightel_freenetvt', 'npvs', this)">دانلود نسخه جدید (.npvs)</button>
-    <button type="button" class="btn legacy" onclick="downloadConfig('nv3', 'NPV_Rightel_freenetvt', 'npvt', this)">دانلود نسخه قدیمی (.npvt)</button>
+    <p class="small">فایل‌های داخل پوشه‌های <bdi dir="ltr">npvs/Backup_3/</bdi> و <bdi dir="ltr">npvt/Backup_3/</bdi>.</p>
+    <button type="button" class="btn npvs-btn" onclick="downloadFolderFile('npvs/Backup_3', 'Backup_3.npvs', this)">دانلود بکاپ ۳ (.npvs)</button>
+    <button type="button" class="btn legacy" onclick="downloadFolderFile('npvt/Backup_3', 'Backup_3.npvt', this)">دانلود بکاپ ۳ (.npvt)</button>
   </section>
 
   <!-- کانال تلگرام -->
@@ -241,7 +241,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
   <section class="card">
     <h2>راهنمای <span class="accent">واردکردن بکاپ</span></h2>
     <ol class="steps">
-      <li>اگر نسخه جدید <b>NPV Tunnel</b> دارید فایل <b>.npvs</b> و اگر نسخه قدیمی دارید فایل <b>.npvt</b> را دانلود کنید.</li>
+      <li>بکاپ ۱، ۲ یا ۳ را دانلود کنید.</li>
       <li>برنامه <b>NPV Tunnel</b> را باز کنید.</li>
       <li>به بخش <b>Configs</b> بروید و علامت <b>+</b> را بزنید.</li>
       <li>گزینه <b>Import config file</b> را انتخاب و فایل دانلودشده را مشخص کنید.</li>
@@ -270,6 +270,16 @@ const FALLBACK_STATUS = {
 };
 
 const DEFAULT_THEME_COLOR = "#040b0e";
+
+/* اگر اسم فایل داخل هر پوشه اسم خاصی دارد، اینجا بنویسید تا مستقیم همان خوانده شود */
+const EXACT_FILE_IN_FOLDER = {
+  "npvs/Backup_1": "",
+  "npvs/Backup_2": "",
+  "npvs/Backup_3": "",
+  "npvt/Backup_1": "",
+  "npvt/Backup_2": "",
+  "npvt/Backup_3": ""
+};
 
 function rgbToHex(rgb) {
   if (!rgb) return "#3be38c";
@@ -315,39 +325,59 @@ fetch("./status.json?t=" + Date.now())
   .then((data) => applyStatus(data))
   .catch(() => applyStatus(FALLBACK_STATUS));
 
-async function fetchAvailableFile(folder, baseName, preferredExt) {
-  const candidates = [
-    preferredExt,
-    preferredExt === "npvs" ? "npvt" : "npvs",
-    "NPVS",
-    "NPVT"
-  ];
+function getCandidateUrls(folder, outputName) {
+  const cleanFolder = folder.replace(/\/+$/, "");
+  const folderName = cleanFolder.split("/").pop();
+  const exactName = (EXACT_FILE_IN_FOLDER[cleanFolder] || "").trim();
 
-  for (const ext of candidates) {
-    const url = `${folder}/${baseName}.${ext}?t=${Date.now()}`;
-    try {
-      const res = await fetch(url);
-      if (res.ok) {
-        return await res.text();
-      }
-    } catch (e) {
-      // ادامه بررسی فرمت بعدی
-    }
-  }
-  throw new Error("فایلی با فرمت npvs یا npvt در این پوشه پیدا نشد");
+  const names = [
+    exactName,
+    outputName,
+    `${folderName}.npvs`,
+    `${folderName}.npvt`,
+    `${folderName}.MPTS`,
+    `${folderName}.MPVT`,
+    "config.npvs",
+    "config.npvt",
+    "file.npvs",
+    "file.npvt"
+  ].filter(Boolean);
+
+  return [...new Set(names)].map((name) => `${cleanFolder}/${name}`);
 }
 
-async function downloadConfig(folder, baseName, targetExt, btnEl) {
+async function downloadFolderFile(folder, outputName, btnEl) {
   const btnHex = btnEl ? rgbToHex(getComputedStyle(btnEl).backgroundColor) : "#3be38c";
   setBrowserBarsColor(btnHex, true);
 
+  const urls = getCandidateUrls(folder, outputName);
+
   try {
-    const content = await fetchAvailableFile(folder, baseName, targetExt);
-    const blob = new Blob([content], { type: "application/octet-stream" });
+    let buffer = null;
+
+    for (const baseUrl of urls) {
+      try {
+        const res = await fetch(`${baseUrl}?t=${Date.now()}`);
+        if (res.ok) {
+          buffer = await res.arrayBuffer();
+          break;
+        }
+      } catch (e) {
+        // تلاش با نام بعدی
+      }
+    }
+
+    if (!buffer) {
+      throw new Error("فایلی در پوشه پیدا نشد");
+    }
+
+    const bytes = new Uint8Array(buffer);
+    const blob = new Blob([bytes], { type: "application/octet-stream" });
     const blobUrl = URL.createObjectURL(blob);
+
     const a = document.createElement("a");
     a.href = blobUrl;
-    a.download = `${baseName}.${targetExt}`;
+    a.download = outputName;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -355,10 +385,10 @@ async function downloadConfig(folder, baseName, targetExt, btnEl) {
     setTimeout(() => {
       URL.revokeObjectURL(blobUrl);
       setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
-    }, 1800);
+    }, 3000);
   } catch (err) {
     setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
-    alert("دانلود فایل انجام نشد. مطمئن شوید فایل با پسوند .npvs یا .npvt در پوشه قرار دارد.");
+    alert("فایلی در این پوشه یافت نشد. یک فایل داخل پوشه بگذارید یا نامش را در EXACT_FILE_IN_FOLDER بنویسید.");
   }
 }
 </script>
