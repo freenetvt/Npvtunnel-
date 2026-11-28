@@ -97,6 +97,7 @@ h2 .accent{color:var(--neon)}
   width:100%;padding:14px 16px;border-radius:13px;
   text-decoration:none;font-weight:bold;margin:10px 0;
   border:1px solid transparent;cursor:pointer;font-size:14px;
+  font-family:Tahoma,Arial,sans-serif;
   transition:all .2s ease;
 }
 .btn:active{transform:scale(0.98)}
@@ -174,7 +175,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
     <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> بهینه شده برای اینترنت ایرانسل.</p>
-    <a class="btn primary" href="NPV_Irancell_freenetvt.npvs" download="NPV_Irancell_freenetvt.npvs">دانلود فایل بکاپ NPV - 1</a>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv1/NPV_Irancell_freenetvt.npvs', 'NPV_Irancell_freenetvt.npvs')">دانلود فایل بکاپ NPV - 1</button>
     <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
   </section>
 
@@ -185,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
     <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> بهینه شده برای اینترنت همراه اول.</p>
-    <a class="btn primary" href="NPV_MCI_freenetvt.npvs" download="NPV_MCI_freenetvt.npvs">دانلود فایل بکاپ NPV - 2</a>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv2/NPV_MCI_freenetvt.npvs', 'NPV_MCI_freenetvt.npvs')">دانلود فایل بکاپ NPV - 2</button>
     <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
   </section>
 
@@ -196,7 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
     <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> مناسب برای رایتل، شاتل و وای‌فای.</p>
-    <a class="btn primary" href="NPV_Rightel_freenetvt.npvs" download="NPV_Rightel_freenetvt.npvs">دانلود فایل بکاپ NPV - 3</a>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv3/NPV_Rightel_freenetvt.npvs', 'NPV_Rightel_freenetvt.npvs')">دانلود فایل بکاپ NPV - 3</button>
     <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
   </section>
 
@@ -270,7 +271,29 @@ fetch("./status.json?t=" + Date.now())
   .then((res) => (res.ok ? res.json() : Promise.reject()))
   .then((data) => applyStatus(data))
   .catch(() => applyStatus(FALLBACK_STATUS));
+
+function downloadConfig(url, filename) {
+  fetch(url + "?t=" + Date.now())
+    .then((res) => {
+      if (!res.ok) throw new Error("خطا در دریافت فایل");
+      return res.text();
+    })
+    .then((content) => {
+      const blob = new Blob([content], { type: "application/octet-stream" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    })
+    .catch(() => {
+      alert("دانلود فایل انجام نشد. لطفاً دوباره تلاش کنید.");
+    });
+}
 </script>
 
 </body>
-  </html>
+</html>
