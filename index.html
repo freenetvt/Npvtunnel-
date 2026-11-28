@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040b0e">
+<title>NPV Tunnel | Backup - @freenetvt</title>
+<style>
+:root{
+  --bg:#040a0d;
+  --panel-top:#0b232b;
+  --panel-bottom:#061217;
+  --muted:#9ab8c2;
+  --neon:#00e5ff;
+  --neon-soft:rgba(0, 229, 255, 0.38);
+  --neon-glow:rgba(0, 229, 255, 0.22);
+  --lock:#ffd166;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at top, #0c2630 0%, #040a0d 65%);
+  color:#ffffff;
+  font-family:Tahoma,Arial,sans-serif;
+  min-height:100vh;
+  padding:28px 14px 90px;
+}
+.wrap{max-width:560px;margin:auto}
+.hero{text-align:center;padding:18px 10px 24px}
+.logo{
+  width:84px;height:84px;
+  border:1.5px solid var(--neon);
+  border-radius:24px;
+  margin:0 auto 14px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg, #0d2c36, #051014);
+  box-shadow:0 0 28px var(--neon-glow), inset 0 0 14px var(--neon-glow);
+  font-size:28px;font-weight:900;color:var(--neon);
+  text-shadow:0 0 12px var(--neon-soft);
+}
+h1{font-size:27px;letter-spacing:1.2px;margin:8px 0;color:#fff}
+h1 span{color:var(--neon);text-shadow:0 0 12px var(--neon-soft)}
+.sub{color:var(--muted);font-size:13px}
+.premium{
+  display:inline-block;margin-top:12px;
+  border:1px solid var(--neon);
+  color:var(--neon);
+  background:rgba(0, 229, 255, 0.08);
+  box-shadow:0 0 15px var(--neon-glow);
+  padding:6px 16px;border-radius:30px;
+  font-size:11px;letter-spacing:2px;font-weight:bold;
+}
+.card{
+  background:linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+  border:1px solid var(--neon-soft);
+  border-radius:20px;padding:20px;margin:16px 0;
+  box-shadow:0 0 22px rgba(0, 229, 255, 0.12), inset 0 0 18px rgba(0, 229, 255, 0.06);
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:10px;flex-wrap:wrap;
+}
+h2{font-size:16px;margin:0;color:#fff}
+h2 .accent{color:var(--neon)}
+.lock-badge{
+  font-size:11px;font-weight:bold;
+  color:var(--lock);
+  background:rgba(255, 209, 102, 0.12);
+  border:1px solid rgba(255, 209, 102, 0.45);
+  padding:4px 10px;border-radius:20px;
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:14px 16px;border-radius:13px;
+  text-decoration:none;font-weight:bold;margin:10px 0;
+  border:1px solid transparent;cursor:pointer;font-size:14px;
+  transition:all .2s ease;
+}
+.btn:active{transform:scale(0.98)}
+.primary{
+  background:linear-gradient(95deg, #00c4db, #00f0ff);
+  color:#021318;
+  box-shadow:0 0 20px rgba(0, 229, 255, 0.4);
+}
+.primary:hover{box-shadow:0 0 28px rgba(0, 229, 255, 0.65)}
+.secondary{
+  background:rgba(0, 229, 255, 0.07);
+  color:#e6fbff;
+  border-color:var(--neon-soft);
+}
+.secondary:hover{
+  background:rgba(0, 229, 255, 0.15);
+  border-color:var(--neon);
+  box-shadow:0 0 15px var(--neon-glow);
+}
+.tg-btn{
+  background:rgba(0, 229, 255, 0.12);
+  color:var(--neon);
+  border:1px solid var(--neon);
+  box-shadow:0 0 16px var(--neon-glow);
+}
+.tg-btn:hover{background:var(--neon);color:#021318}
+.small{font-size:12px;color:var(--muted);line-height:1.9;margin:4px 0}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps{padding-right:20px;color:#d6eef5;font-size:13px;line-height:2.2;margin:8px 0 0}
+.steps b{color:var(--neon)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
+.handle{
+  color:var(--neon);font-weight:bold;direction:ltr;
+  display:inline-block;margin-top:4px;text-decoration:none;
+  text-shadow:0 0 10px var(--neon-soft);
+}
+.floating-tg{
+  position:fixed;bottom:20px;left:20px;z-index:999;
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg, #07222b, #0c3542);
+  color:var(--neon);text-decoration:none;
+  padding:10px 16px 10px 12px;border-radius:50px;
+  box-shadow:0 0 22px rgba(0, 229, 255, 0.35);
+  border:1.5px solid var(--neon);
+  font-size:13px;font-weight:bold;direction:ltr;
+  transition:all .2s ease;
+}
+.floating-tg:hover{transform:translateY(-3px);background:var(--neon);color:#031217}
+.floating-tg svg{width:21px;height:21px;fill:currentColor}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="logo">NPV</div>
+    <h1><span>NPV</span> TUNNEL</h1>
+    <div class="sub">NAPSTERNETV • CONFIG BACKUP</div>
+    <div class="premium">✦ PREMIUM EDITION ✦</div>
+  </header>
+
+  <!-- کانفیگ اول -->
+  <section class="card">
+    <div class="card-head">
+      <h2>⬇ دریافت فایل بکاپ ۱ <span class="accent">(ایرانسل)</span></h2>
+      <span class="lock-badge">🔒 قفل‌شده</span>
+    </div>
+    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> بهینه شده برای اینترنت ایرانسل.</p>
+    <a class="btn primary" href="NPV_Irancell_freenetvt.npvs" download="NPV_Irancell_freenetvt.npvs">دانلود فایل بکاپ NPV - 1</a>
+    <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
+  </section>
+
+  <!-- کانفیگ دوم -->
+  <section class="card">
+    <div class="card-head">
+      <h2>⬇ دریافت فایل بکاپ ۲ <span class="accent">(همراه اول)</span></h2>
+      <span class="lock-badge">🔒 قفل‌شده</span>
+    </div>
+    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> بهینه شده برای اینترنت همراه اول.</p>
+    <a class="btn primary" href="NPV_MCI_freenetvt.npvs" download="NPV_MCI_freenetvt.npvs">دانلود فایل بکاپ NPV - 2</a>
+    <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
+  </section>
+
+  <!-- کانفیگ سوم -->
+  <section class="card">
+    <div class="card-head">
+      <h2>⬇ دریافت فایل بکاپ ۳ <span class="accent">(رایتل و مخابرات)</span></h2>
+      <span class="lock-badge">🔒 قفل‌شده</span>
+    </div>
+    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> مناسب برای رایتل، شاتل و وای‌فای.</p>
+    <a class="btn primary" href="NPV_Rightel_freenetvt.npvs" download="NPV_Rightel_freenetvt.npvs">دانلود فایل بکاپ NPV - 3</a>
+    <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
+  </section>
+
+  <!-- لینک کانال تلگرام -->
+  <section class="card">
+    <h2>📢 کانال <span class="accent">تلگرام ما</span></h2>
+    <p class="small">برای دریافت آپدیت‌های روزانه و کانفیگ‌های جدید در کانال ما عضو شوید:</p>
+    <a class="btn tg-btn" href="https://t.me/freenetvt" target="_blank" rel="noopener">
+      عضویت در کانال تلگرام freenetvt
+    </a>
+  </section>
+
+  <!-- دانلود برنامه -->
+  <section class="card">
+    <h2>✦ دانلود برنامه <span class="accent">NPV Tunnel</span></h2>
+    <div class="app-grid">
+      <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.napsternetlabs.napsternetv" target="_blank" rel="noopener">🤖 Android</a>
+      <a class="btn secondary" href="https://apps.apple.com/us/app/npv-tunnel/id1629465476" target="_blank" rel="noopener"> iOS</a>
+    </div>
+  </section>
+
+  <!-- راهنما -->
+  <section class="card">
+    <h2>راهنمای <span class="accent">واردکردن بکاپ</span></h2>
+    <ol class="steps">
+      <li>فایل بکاپ مورد نظر خود را دانلود کنید.</li>
+      <li>برنامه <b>NPV Tunnel</b> را باز کنید.</li>
+      <li>به بخش <b>Configs</b> بروید و علامت <b>+</b> را بزنید.</li>
+      <li>گزینه <b>Import config file</b> را انتخاب و فایل دانلودشده را مشخص کنید.</li>
+      <li>کانفیگ را انتخاب و متصل شوید.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div>Designed for <b>NPV TUNNEL</b></div>
+    <a href="https://t.me/freenetvt" target="_blank" rel="noopener" class="handle">@freenetvt</a>
+  </footer>
+</div>
+
+<!-- دکمه شناور تلگرام -->
+<a href="https://t.me/freenetvt" target="_blank" rel="noopener" class="floating-tg" aria-label="Telegram Channel">
+  <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+  <span>@freenetvt</span>
+</a>
+
+</body>
+</html>
