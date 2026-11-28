@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#040b0e">
+<meta id="theme-color-meta" name="theme-color" content="#040b0e">
 <title>NPV Tunnel | Backup - @freenetvt</title>
 <style>
 :root{
@@ -147,6 +147,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
 }
 .floating-tg:hover{transform:translateY(-3px);background:var(--neon);color:#031217}
 .floating-tg svg{width:21px;height:21px;fill:currentColor}
+.bottom-accent-bar{
+  position:fixed;left:0;right:0;bottom:0;height:8px;z-index:1000;
+  background:transparent;
+  transition:background .2s ease, box-shadow .2s ease;
+  pointer-events:none;
+}
+.bottom-accent-bar.active{
+  background:#00e5ff;
+  box-shadow:0 -2px 18px rgba(0, 229, 255, 0.85);
+}
 </style>
 </head>
 <body>
@@ -159,7 +169,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     <div class="premium">✦ PREMIUM EDITION ✦</div>
   </header>
 
-  <!-- نشانگر وضعیت و تاریخ آخرین آپدیت -->
   <div class="status-bar" aria-live="polite">
     <div class="status-left">
       <span class="status-dot" id="status-dot"></span>
@@ -168,40 +177,36 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     <div>آخرین آپدیت: <span class="status-time" id="last-update">--</span></div>
   </div>
 
-  <!-- کانفیگ اول -->
   <section class="card">
     <div class="card-head">
       <h2>⬇ دریافت فایل بکاپ ۱ <span class="accent">(ایرانسل)</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> بهینه شده برای اینترنت ایرانسل.</p>
-    <button type="button" class="btn primary" onclick="downloadConfig('nv1/NPV_Irancell_freenetvt.npvs', 'NPV_Irancell_freenetvt.npvs')">دانلود فایل بکاپ NPV - 1</button>
+    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.MPTS</bdi> بهینه شده برای اینترنت ایرانسل.</p>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv1/NPV_Irancell_freenetvt.MPVT', this)">دانلود فایل بکاپ NPV - 1</button>
     <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
   </section>
 
-  <!-- کانفیگ دوم -->
   <section class="card">
     <div class="card-head">
       <h2>⬇ دریافت فایل بکاپ ۲ <span class="accent">(همراه اول)</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> بهینه شده برای اینترنت همراه اول.</p>
-    <button type="button" class="btn primary" onclick="downloadConfig('nv2/NPV_MCI_freenetvt.npvs', 'NPV_MCI_freenetvt.npvs')">دانلود فایل بکاپ NPV - 2</button>
+    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.MPTS</bdi> بهینه شده برای اینترنت همراه اول.</p>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv2/NPV_MCI_freenetvt.MPVT', this)">دانلود فایل بکاپ NPV - 2</button>
     <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
   </section>
 
-  <!-- کانفیگ سوم -->
   <section class="card">
     <div class="card-head">
       <h2>⬇ دریافت فایل بکاپ ۳ <span class="accent">(رایتل و مخابرات)</span></h2>
       <span class="lock-badge">🔒 قفل‌شده</span>
     </div>
-    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.npvs</bdi> مناسب برای رایتل، شاتل و وای‌فای.</p>
-    <button type="button" class="btn primary" onclick="downloadConfig('nv3/NPV_Rightel_freenetvt.npvs', 'NPV_Rightel_freenetvt.npvs')">دانلود فایل بکاپ NPV - 3</button>
+    <p class="small">فایل اصلی با پسوند <bdi dir="ltr">.MPTS</bdi> مناسب برای رایتل، شاتل و وای‌فای.</p>
+    <button type="button" class="btn primary" onclick="downloadConfig('nv3/NPV_Rightel_freenetvt.MPVT', this)">دانلود فایل بکاپ NPV - 3</button>
     <div class="small">پس از دانلود، فایل را از داخل برنامه NPV Tunnel وارد کنید.</div>
   </section>
 
-  <!-- لینک کانال تلگرام -->
   <section class="card">
     <h2>📢 کانال <span class="accent">تلگرام ما</span></h2>
     <p class="small">برای دریافت آپدیت‌های روزانه و کانفیگ‌های جدید در کانال ما عضو شوید:</p>
@@ -210,7 +215,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     </a>
   </section>
 
-  <!-- دانلود برنامه -->
   <section class="card">
     <h2>✦ دانلود برنامه <span class="accent">NPV Tunnel</span></h2>
     <div class="app-grid">
@@ -219,7 +223,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
     </div>
   </section>
 
-  <!-- راهنما -->
   <section class="card">
     <h2>راهنمای <span class="accent">واردکردن بکاپ</span></h2>
     <ol class="steps">
@@ -237,7 +240,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
   </footer>
 </div>
 
-<!-- دکمه شناور تلگرام -->
+<div class="bottom-accent-bar" id="bottom-accent-bar"></div>
+
 <a href="https://t.me/freenetvt" target="_blank" rel="noopener" class="floating-tg" aria-label="Telegram Channel">
   <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
   <span>@freenetvt</span>
@@ -249,6 +253,37 @@ const FALLBACK_STATUS = {
   lastUpdate: "امروز",
   isActive: true
 };
+
+const DEFAULT_THEME_COLOR = "#040b0e";
+
+function rgbToHex(rgb) {
+  if (!rgb) return "#00e5ff";
+  if (rgb.startsWith("#")) return rgb;
+  const match = rgb.match(/\d+/g);
+  if (!match || match.length < 3) return "#00e5ff";
+  return "#" + match.slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+}
+
+function setBrowserBarsColor(hexColor, active) {
+  const meta = document.getElementById("theme-color-meta");
+  const bottomBar = document.getElementById("bottom-accent-bar");
+
+  if (meta) {
+    meta.setAttribute("content", hexColor);
+  }
+  if (bottomBar) {
+    bottomBar.style.background = active ? hexColor : "transparent";
+    bottomBar.style.boxShadow = active ? `0 -2px 18px ${hexColor}` : "none";
+    bottomBar.classList.toggle("active", Boolean(active));
+  }
+}
+
+function forceMptsName(url) {
+  const rawName = (url || "config").split("/").pop().split("?")[0].trim() || "config";
+  const dotIndex = rawName.lastIndexOf(".");
+  const baseName = dotIndex > 0 ? rawName.slice(0, dotIndex) : rawName;
+  return `${baseName}.MPTS`;
+}
 
 function applyStatus(data) {
   const statusEl = document.getElementById("status-text");
@@ -272,7 +307,12 @@ fetch("./status.json?t=" + Date.now())
   .then((data) => applyStatus(data))
   .catch(() => applyStatus(FALLBACK_STATUS));
 
-function downloadConfig(url, filename) {
+function downloadConfig(url, btnEl) {
+  const btnHex = btnEl ? rgbToHex(getComputedStyle(btnEl).backgroundColor) : "#00e5ff";
+  const finalName = forceMptsName(url);
+
+  setBrowserBarsColor(btnHex, true);
+
   fetch(url + "?t=" + Date.now())
     .then((res) => {
       if (!res.ok) throw new Error("خطا در دریافت فایل");
@@ -283,13 +323,17 @@ function downloadConfig(url, filename) {
       const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = blobUrl;
-      a.download = filename;
+      a.download = finalName;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      setTimeout(() => {
+        URL.revokeObjectURL(blobUrl);
+        setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
+      }, 1800);
     })
     .catch(() => {
+      setBrowserBarsColor(DEFAULT_THEME_COLOR, false);
       alert("دانلود فایل انجام نشد. لطفاً دوباره تلاش کنید.");
     });
 }
