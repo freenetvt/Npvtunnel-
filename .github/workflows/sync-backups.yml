@@ -57,16 +57,12 @@ jobs:
                   f.write("\n")
           EOF
 
-      - name: Commit and push updated index.json and update.json
+      - name: Commit and push updated index.json files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add npvs npvt
           if ! git diff --staged --quiet; then
-            NOW_IR=$(TZ="Asia/Tehran" date +"%d-%m-%Y %H:%M")
-            printf '{"updated_at": "%s"}\n' "$NOW_IR" > update.json
-            git add update.json
-            git commit -m "chore: sync backup index.json files and update.json"
-            git pull --rebase origin main
-            git push origin main
+            git commit -m "chore: sync backup index.json files"
+            git push
           fi
