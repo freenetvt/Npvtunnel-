@@ -2,7 +2,7 @@
 
 <img src="assets/npv-tunnel.svg" alt="تونل سریع نبز Npvtunnel Freenetvt" width="240" />
 
-# 🛠️ پنل نبز (Npvtunnel) | Freenetvt
+# 🛠️ پنل نپستر (Npvtunnel) | Freenetvt
 ### دسترسی سریع و منظم به بخش اختصاصی Npvtunnel در اکوسیستم Freenetvt
 
 [![Admin Panel](https://img.shields.io/badge/Admin%20Panel-Freenetvt-blue?style=for-the-badge)](https://freenetvt.github.io/)
